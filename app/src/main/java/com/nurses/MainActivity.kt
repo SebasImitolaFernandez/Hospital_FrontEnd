@@ -1,5 +1,6 @@
 package com.nurses
-
+import com.nurses.ui.HomeScreen
+import com.nurses.ui.NurseListScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -38,7 +39,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun NursesApp() {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
-
+    var mostrarLista by rememberSaveable { mutableStateOf(false) }
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             AppDestinations.entries.forEach {
@@ -57,10 +58,21 @@ fun NursesApp() {
         }
     ) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
+            if (mostrarLista) {
+                NurseListScreen(
+                    onBackClick = {
+                        mostrarLista = false
+                    }
+                )
+            } else {
+                HomeScreen(
+                    onLoginClick = {},
+                    onListClick = {
+                        mostrarLista = !mostrarLista
+                    },
+                    onSearchClick = {}
+                )
+            }
         }
     }
 }

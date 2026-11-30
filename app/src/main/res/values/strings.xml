@@ -1,4 +1,8 @@
 <resources>
+    <string name="nurse_list_show_total">Mostrar total</string>
+    <string name="nurse_list_hide_total">Ocultar total</string>
+    <string name="nurse_list_total">Total de enfermeros: %1$d</string>
+    <string name="nurse_list_back">Volver al inicio</string>
     <string name="app_name">Nurses</string>
 
     <!-- ===== Pantalla Home (prefijo home_) ===== -->
