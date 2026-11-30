@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Modo oscuro: Home y Login (prefijo home_) ===== -->
+    <color name="home_background">#FF121A20</color>
+    <color name="home_primary">#FF64B5F6</color>
+    <color name="home_on_primary">#FF0D1B2A</color>
+    <color name="home_text">#FFECEFF1</color>
+    <color name="home_text_secondary">#FF90A4AE</color>
+    <color name="home_welcome_bg">#FF1E2B36</color>
+
+    <!-- ===== Modo oscuro: lista de enfermeros (prefijo list_) ===== -->
+    <color name="list_background">#FF121A20</color>
+    <color name="list_primary">#FF64B5F6</color>
+    <color name="list_on_primary">#FF0D1B2A</color>
+    <color name="list_text">#FFECEFF1</color>
+    <color name="list_text_secondary">#FF90A4AE</color>
+    <color name="list_card_bg">#FF1E2B36</color>
+</resources>
