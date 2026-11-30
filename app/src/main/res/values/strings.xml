@@ -11,14 +11,4 @@
     <string name="home_btn_login">Iniciar sesión</string>
     <string name="home_btn_list">Listar enfermeros</string>
     <string name="home_btn_search">Buscar enfermero</string>
-
-    <!-- LoginScreen -->
-    <string name="login_title">Iniciar sesión</string>
-    <string name="login_subtitle">Acceso para enfermeros</string>
-    <string name="login_user_title">Ingresar Usuario</string>
-    <string name="login_password_title">Ingresar Contraseña</string>
-    <string name="login_btn_login">Login</string>
-    <string name="login_btn_back">Volver</string>
-    <string name="login_msg_empty">Rellena usuario y contraseña</string>
-    <string name="login_msg_success">Datos introducidos correctamente</string>
 </resources>
