@@ -37,4 +37,6 @@
     <string name="search_btn_search">Buscar</string>
     <string name="search_results_count">%1$d resultados encontrados</string>
     <string name="search_btn_back">Volver</string>
+
+    <string name="dark_mode_label">Modo oscuro</string>
 </resources>
