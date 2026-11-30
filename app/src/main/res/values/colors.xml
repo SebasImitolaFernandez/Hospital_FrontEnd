@@ -15,4 +15,20 @@
     <color name="home_text">#FF263238</color>
     <color name="home_text_secondary">#FF607D8B</color>
     <color name="home_welcome_bg">#FFE3F2FD</color>
+
+    <!-- ===== Pantalla Lista de enfermeros (prefijo list_) ===== -->
+    <color name="list_background">#FFF4F8FB</color>
+    <color name="list_primary">#FF1E88E5</color>
+    <color name="list_on_primary">#FFFFFFFF</color>
+    <color name="list_text">#FF263238</color>
+    <color name="list_text_secondary">#FF607D8B</color>
+    <color name="list_card_bg">#FFFFFFFF</color>
+
+    <!-- ===== Pantalla Búsqueda de enfermero (prefijo search_) ===== -->
+    <color name="search_background">#FFF4F8FB</color>
+    <color name="search_primary">#FF1E88E5</color>
+    <color name="search_on_primary">#FFFFFFFF</color>
+    <color name="search_text">#FF263238</color>
+    <color name="search_text_secondary">#FF607D8B</color>
+    <color name="search_card_bg">#FFFFFFFF</color>
 </resources>

@@ -11,4 +11,30 @@
     <string name="home_btn_login">Iniciar sesión</string>
     <string name="home_btn_list">Listar enfermeros</string>
     <string name="home_btn_search">Buscar enfermero</string>
+
+    <!-- ===== Pantalla Login (prefijo login_) ===== -->
+    <!-- NOTA: si tu compañero tiene los textos originales, usa los suyos. -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="login_subtitle">Accede con tu cuenta de enfermero</string>
+    <string name="login_user_title">Usuario</string>
+    <string name="login_password_title">Contraseña</string>
+    <string name="login_btn_login">Entrar</string>
+    <string name="login_btn_back">Volver</string>
+    <string name="login_msg_empty">Rellena el usuario y la contraseña</string>
+    <string name="login_msg_success">Sesión iniciada correctamente</string>
+
+    <!-- ===== Pantalla Lista de enfermeros (prefijo list_) ===== -->
+    <string name="list_title">Enfermeros</string>
+    <string name="list_subtitle">Enfermeros registrados</string>
+    <string name="list_icon_desc">Icono de enfermero</string>
+    <string name="list_btn_back">Volver</string>
+
+    <!-- ===== Pantalla Búsqueda de enfermero (prefijo search_) ===== -->
+    <string name="search_title">Buscar enfermero</string>
+    <string name="search_subtitle">Búsqueda por nombre</string>
+    <string name="search_icon_desc">Icono de enfermero</string>
+    <string name="search_field_label">Nombre del enfermero</string>
+    <string name="search_btn_search">Buscar</string>
+    <string name="search_results_count">%1$d resultados encontrados</string>
+    <string name="search_btn_back">Volver</string>
 </resources>
