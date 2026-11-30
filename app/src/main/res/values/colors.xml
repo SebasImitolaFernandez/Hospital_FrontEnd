@@ -15,14 +15,4 @@
     <color name="home_text">#FF263238</color>
     <color name="home_text_secondary">#FF607D8B</color>
     <color name="home_welcome_bg">#FFE3F2FD</color>
-
-    <!-- LoginScreen -->
-    <color name="login_background">#FFFFFF</color>
-    <color name="login_primary">#1E88E5</color>
-    <color name="login_on_primary">#FFFFFF</color>
-    <color name="login_text">#212121</color>
-    <color name="login_text_secondary">#757575</color>
-    <color name="login_border">#BDBDBD</color>
-    <color name="login_error">#D32F2F</color>
-    <color name="login_success">#2E7D32</color>
 </resources>
