@@ -1,5 +1,6 @@
 package com.nurses
-
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nurses.ui.NurseViewModel
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -39,6 +40,8 @@ class MainActivity : ComponentActivity() {
             // Al pulsar el interruptor cambia este valor y Compose redibuja toda la app.
             var darkMode by rememberSaveable { mutableStateOf(false) }
 
+            val nurseViewModel: NurseViewModel = viewModel()
+
             // Pantalla actual: "home", "login", "list" o "search"
             var currentScreen by remember { mutableStateOf("home") }
 
@@ -47,7 +50,9 @@ class MainActivity : ComponentActivity() {
                     Box {
                         when (currentScreen) {
                             "login" -> LoginScreen(
-                                onBackClick = { currentScreen = "home" }
+                                viewModel = nurseViewModel,
+                                onBackClick = { currentScreen = "home" },
+                                onLoginSuccess = { currentScreen = "list" }
                             )
                             "list" -> NurseListScreen(
                                 onBackClick = { currentScreen = "home" }

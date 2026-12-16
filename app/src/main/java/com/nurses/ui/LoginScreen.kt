@@ -12,16 +12,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
@@ -35,24 +36,58 @@ import androidx.compose.ui.unit.sp
 import com.nurses.R
 
 /**
- * Pantalla de login de un enfermero.
+ * Pantalla de login (versión "con estado"): lee la sección `login` del
+ * [NurseViewModel] compartido y se la pasa a [LoginContent], la parte visual pura.
  *
- * Igual que HomeScreen, no navega por sí misma: recibe `onBackClick`
- * y quien monte la navegación (MainActivity) decide qué hacer.
- *
- * @param onBackClick se llama al pulsar "Volver".
+ * @param viewModel       el ViewModel único de la app (lo crea MainActivity).
+ * @param onBackClick     se llama al pulsar "Volver".
+ * @param onLoginSuccess  se llama cuando el back-end confirma el login.
  */
 @Composable
 fun LoginScreen(
+    viewModel: NurseViewModel,
+    onBackClick: () -> Unit,
+    onLoginSuccess: () -> Unit
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val state = uiState.login
+
+    // Evento de un solo uso: navegar cuando el login sale bien y limpiar el formulario.
+    LaunchedEffect(state.loginSuccess) {
+        if (state.loginSuccess) {
+            onLoginSuccess()
+            viewModel.onLoginHandled()
+        }
+    }
+
+    LoginContent(
+        state = state,
+        onUserChange = viewModel::onLoginUserChange,
+        onPasswordChange = viewModel::onLoginPasswordChange,
+        onLoginClick = viewModel::onLoginClick,
+        onBackClick = onBackClick
+    )
+}
+
+/**
+ * Parte visual del login. No conoce el ViewModel: solo recibe el estado y lambdas.
+ * Por eso se puede previsualizar fácilmente.
+ */
+@Composable
+fun LoginContent(
+    state: LoginState,
+    onUserChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onLoginClick: () -> Unit,
     onBackClick: () -> Unit
 ) {
-    // ESTADOS con mutableState
-    var user by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf("") }
-
-    val emptyMessage = stringResource(R.string.login_msg_empty)
-    val successMessage = stringResource(R.string.login_msg_success)
+    val errorText = when (state.error) {
+        LoginError.EMPTY_FIELDS -> stringResource(R.string.login_msg_empty)
+        LoginError.WRONG_CREDENTIALS -> stringResource(R.string.login_error_wrong)
+        LoginError.NO_CONNECTION -> stringResource(R.string.login_error_connection)
+        LoginError.SERVER_ERROR -> stringResource(R.string.login_error_server)
+        null -> null
+    }
 
     Column(
         modifier = Modifier
@@ -96,8 +131,9 @@ fun LoginScreen(
         )
         Spacer(modifier = Modifier.height(4.dp))
         OutlinedTextField(
-            value = user,
-            onValueChange = { user = it },
+            value = state.user,
+            onValueChange = onUserChange,
+            enabled = !state.isLoading,
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = colorResource(R.color.home_primary),
@@ -120,8 +156,9 @@ fun LoginScreen(
         )
         Spacer(modifier = Modifier.height(4.dp))
         OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
+            value = state.password,
+            onValueChange = onPasswordChange,
+            enabled = !state.isLoading,
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             colors = OutlinedTextFieldDefaults.colors(
@@ -135,15 +172,10 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // BOTÓN DE LOGIN (modifica el mutableState `message`)
+        // BOTÓN DE LOGIN: avisa al ViewModel, que llama al back-end
         Button(
-            onClick = {
-                message = if (user.isBlank() || password.isBlank()) {
-                    emptyMessage
-                } else {
-                    successMessage
-                }
-            },
+            onClick = onLoginClick,
+            enabled = !state.isLoading,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
@@ -152,15 +184,23 @@ fun LoginScreen(
                 contentColor = colorResource(R.color.home_on_primary)
             )
         ) {
-            Text(text = stringResource(R.string.login_btn_login), fontSize = 16.sp)
+            if (state.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(24.dp),
+                    strokeWidth = 2.dp,
+                    color = colorResource(R.color.home_on_primary)
+                )
+            } else {
+                Text(text = stringResource(R.string.login_btn_login), fontSize = 16.sp)
+            }
         }
 
-        // El mensaje solo se dibuja si no está vacío
-        if (message.isNotEmpty()) {
+        // El mensaje de error solo se dibuja si hay error
+        if (errorText != null) {
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = message,
-                color = colorResource(R.color.home_text)
+                text = errorText,
+                color = MaterialTheme.colorScheme.error
             )
         }
 
@@ -169,6 +209,7 @@ fun LoginScreen(
         // NAVEGACIÓN: volver a Home
         OutlinedButton(
             onClick = onBackClick,
+            enabled = !state.isLoading,
             border = BorderStroke(1.dp, colorResource(R.color.home_primary)),
             colors = ButtonDefaults.outlinedButtonColors(
                 contentColor = colorResource(R.color.home_primary)
@@ -182,5 +223,11 @@ fun LoginScreen(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LoginScreenPreview() {
-    LoginScreen(onBackClick = {})
+    LoginContent(
+        state = LoginState(),
+        onUserChange = {},
+        onPasswordChange = {},
+        onLoginClick = {},
+        onBackClick = {}
+    )
 }

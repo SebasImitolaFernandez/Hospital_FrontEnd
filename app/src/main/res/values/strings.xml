@@ -22,6 +22,9 @@
     <string name="login_btn_back">Volver</string>
     <string name="login_msg_empty">Rellena el usuario y la contraseña</string>
     <string name="login_msg_success">Sesión iniciada correctamente</string>
+    <string name="login_error_wrong">Usuario o contraseña incorrectos</string>
+    <string name="login_error_connection">No se pudo conectar con el servidor. Comprueba que el back está arrancado</string>
+    <string name="login_error_server">Error inesperado del servidor. Inténtalo de nuevo</string>
 
     <!-- ===== Pantalla Lista de enfermeros (prefijo list_) ===== -->
     <string name="list_title">Enfermeros</string>

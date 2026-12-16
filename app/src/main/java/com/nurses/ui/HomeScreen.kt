@@ -45,7 +45,7 @@ import com.nurses.R
  *
  * Ventajas de hacerlo así:
  *  - La pantalla está desacoplada: no depende de cómo esté hecha la navegación.
- *  - Se puede ver en el @Preview pasando funciones vacías `{}`.
+ *  - Se puede v er en el @Preview pasando funciones vacías `{}`.
  *  - Cada miembro del grupo puede trabajar en su pantalla sin tocar las de los demás.
  *
  * @param onLoginClick  se llama al pulsar "Iniciar sesión".

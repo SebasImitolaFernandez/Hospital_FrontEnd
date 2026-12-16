@@ -1,5 +1,6 @@
 package com.nurses.ui
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -67,6 +68,10 @@ private val sampleNurses = listOf(
 fun NurseListScreen(
     onBackClick: () -> Unit
 ) {
+    Log.e("DAM","NURSE LIST");
+
+
+
     Column(
         modifier = Modifier
             .fillMaxSize()
