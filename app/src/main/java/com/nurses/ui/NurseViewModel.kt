@@ -78,11 +78,15 @@ class NurseViewModel : ViewModel() {
         viewModelScope.launch {
             updateLogin { it.copy(isLoading = true, error = null) }
             try {
-                val response = RetrofitClient.api.login(
-                    LoginRequest(user = login.user.trim(), password = login.password)
-                )
+                /*val response = RetrofitClient.api.login(
+                    LoginRequest(user = login.user.trim(), password = login.password)*/
+                val response = RetrofitClient.api.getAll()
+                Log.d("ok", "RESPOSTA ${response}")
+
+
+                // )
                 when {
-                    response.isSuccessful && response.body() == true -> {
+                   /* response.isSuccessful && response.body() == true -> {
                         _uiState.update {
                             it.copy(
                                 loggedUser = login.user.trim(),
@@ -95,17 +99,13 @@ class NurseViewModel : ViewModel() {
                         updateLogin { it.copy(isLoading = false, error = LoginError.WRONG_CREDENTIALS) }
                     else ->
 
-                        updateLogin { it.copy(isLoading = false, error = LoginError.SERVER_ERROR) }
+                        updateLogin { it.copy(isLoading = false, error = LoginError.SERVER_ERROR) }*/
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: IOException) {
-                e.message?.let { Log.e("DAM",it) }
-                // Sin red, back apagado, IP incorrecta, timeout...
+                Log.e("DAM", "API connection failed", e)
                 updateLogin { it.copy(isLoading = false, error = LoginError.NO_CONNECTION) }
-            } catch (e: Exception) {
-                e.message?.let { Log.e("DAM",it) }
-                updateLogin { it.copy(isLoading = false, error = LoginError.SERVER_ERROR) }
             }
         }
     }
