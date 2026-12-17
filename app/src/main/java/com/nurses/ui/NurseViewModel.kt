@@ -81,12 +81,13 @@ class NurseViewModel : ViewModel() {
                 /*val response = RetrofitClient.api.login(
                     LoginRequest(user = login.user.trim(), password = login.password)*/
                 val response = RetrofitClient.api.getAll()
-                Log.d("ok", "RESPOSTA ${response}")
-
+                Log.d("DAM", "RESPOSTA ${response.message()}")
+                Log.d("DAM", "RESPOSTA ${response.body()}")
 
                 // )
                 when {
-                   /* response.isSuccessful && response.body() == true -> {
+
+                   /*response.isSuccessful && response.body() == true -> {
                         _uiState.update {
                             it.copy(
                                 loggedUser = login.user.trim(),
